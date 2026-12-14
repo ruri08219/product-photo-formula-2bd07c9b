@@ -38,6 +38,10 @@ def validate(text):
     text.encode("utf-8")  # raises if not encodable
     if not text.strip():
         sys.exit("entry must not be only whitespace")
+    # The brief needs both halves: a fill-in formula and a filled example.
+    for marker in ("FORMULA:", "EXAMPLE:", "[ANGLE:", "[LIGHTING:", "[LENS:"):
+        if marker not in text:
+            sys.exit("entry is missing required marker %s" % marker)
 
 
 def main():
